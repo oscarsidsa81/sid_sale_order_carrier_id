@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+
+        <!--SALE ORDER - FORM (contactos)	model="ir.ui.view" 	sale.order.form-->
+
+        <record id="sid_sale_order_carrier_id.sale_form" model="ir.ui.view">
+            <field name="name">sid_sale_order_carrier_id.sale_form</field>
+            <field name="model">sale.order</field>
+            <field name="priority" eval="1600"/>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='partner_final_destiny']" position="after">
+                    <field name="carrier_id"
+                           string="Agencia"
+                           attrs="{'readonly': [('state','=','sale')], 'required': ['|', ('team_id','=',1), ('team_id','=',5)]}"
+                           options="{'no_create': True}"/>
+                    <xpath expr="//field[@name='incoterm']" position="move"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>
+
+<!--
+Es necesario tener el módulo de las vistas adicionales para gestión de entregas Inventario
+
+Meter Elementos de menú, generar las vistas para poder poner este módulo adicional con el campo Carrier_id
+
+También debemos tener creadas las rutas y los tipos de movimientos, seleccionando los que deben heredar el carrier_id
+-->
+
+
+</data>
